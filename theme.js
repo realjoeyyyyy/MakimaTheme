@@ -429,6 +429,44 @@
     }
   }, { capture: true, passive: true });
 
+  // playlist column header and the stuck play button + name, found by structure
+  const glass = (el, on, amount) => {
+    const tint = `color-mix(in srgb, var(--mk) ${amount}%, transparent)`;
+    for (const [k, v] of [["background", on ? tint : "transparent"], ["backdrop-filter", on ? "blur(18px)" : "none"]])
+      el.style.setProperty(k, v, "important");
+  };
+  addEventListener("scroll", e => {
+    const view = document.querySelector(".Root__main-view");
+    if (!view || !view.contains(e.target)) return;
+    const top = view.getBoundingClientRect().top;
+
+    const head = view.querySelector('[role="columnheader"]')?.closest('[role="row"]');
+    if (head) {
+      const stuck = head.getBoundingClientRect().top - top < 100;
+      glass(head, stuck, 22);
+      const wrap = head.parentElement;
+      if (wrap && wrap.offsetHeight < head.offsetHeight + 16) glass(wrap, false);
+    }
+
+    // the name and play button only show well down the list
+    const deep = e.target.scrollTop > 600;
+    for (const btn of document.querySelectorAll('.Root button, .Root__main-view button')) {
+      if (!/^(play|pause)/i.test(btn.getAttribute("aria-label") || "")) continue;
+      const r = btn.getBoundingClientRect();
+      if (r.top - top > 56 || r.bottom < top - 8 || !view.contains(btn)) continue;
+      let box = btn.parentElement;
+      while (box.parentElement !== view && box.parentElement.offsetHeight <= 72 && !box.textContent.trim())
+        box = box.parentElement;
+      box.style.transition = "opacity .15s";
+      box.style.opacity = deep ? 1 : 0;
+      box.style.visibility = deep ? "" : "hidden";
+      box.style.width = "fit-content";
+      box.style.borderRadius = "999px";
+      box.style.paddingRight = "14px";
+      glass(box, deep, 45);
+    }
+  }, { capture: true, passive: true });
+
   addEventListener("resize", reset);
   apply(); reset(); requestAnimationFrame(draw);
 })();
