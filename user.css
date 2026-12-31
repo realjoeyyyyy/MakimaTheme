@@ -131,3 +131,15 @@ button::before, button::after, [role="row"]::before, [role="row"]::after,
 /* scrolled playlist: no grey behind the column header */
 .main-trackList-trackListHeaderStuck, .main-trackList-trackListHeaderStuck::before,
 .main-trackList-trackListHeaderStuck::after { background-color: transparent !important; background-image: none !important; }
+
+/* play buttons: theme colour normally, on hover and when pressed, never green */
+.encore-bright-accent-set, [data-testid="play-button"] .encore-bright-accent-set {
+  --background-base: var(--spice-button) !important;
+  --background-highlight: var(--spice-button-active) !important;
+  --background-press: var(--spice-button) !important;
+  --text-base: #1a0505 !important;
+}
+.main-playButton-PlayButton:hover > span, [data-testid="play-button"]:hover > span,
+.main-playButton-button:hover, .main-playPauseButton-button:hover {
+  background-color: var(--spice-button-active) !important;
+}
