@@ -128,12 +128,6 @@ button::before, button::after, [role="row"]::before, [role="row"]::after,
 .mk-reset { display: block; width: 100%; margin-top: 18px; padding: 10px; border: 0; cursor: pointer;
   background: var(--spice-button); color: #1a0505; font-weight: 700; }
 
-/* scrolled playlist: the stuck column header follows the theme colour instead of grey */
+/* scrolled playlist: no grey behind the column header */
 .main-trackList-trackListHeaderStuck, .main-trackList-trackListHeaderStuck::before,
-.main-trackList-trackListHeaderStuck::after, .main-trackList-trackListHeaderStuck > * {
-  background-color: color-mix(in srgb, var(--mk) 35%, #120506) !important;
-  background-image: none !important;
-}
-/* no second play button and title stuck over the top bar */
-.main-topBar-topbarContent:has([data-testid="play-button"]),
-.main-topBar-topbarContent:has(.main-playButton-PlayButton) { display: none !important; }
+.main-trackList-trackListHeaderStuck::after { background-color: transparent !important; background-image: none !important; }
