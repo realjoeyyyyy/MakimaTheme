@@ -5,7 +5,7 @@
   "readme": "README.md",
   "usercss": "user.css",
   "schemes": "color.ini",
-  "include": ["https://realjoeyyyyy.github.io/MakimaMeteor/theme.js"],
+  "include": ["https://realjoeyyyyy.github.io/MakimaTheme/theme.js"],
   "authors": [{ "name": "realjoeyyyyy", "url": "https://github.com/realjoeyyyyy" }],
   "tags": ["anime", "dark", "animated"]
 }
