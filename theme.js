@@ -450,9 +450,11 @@ under the same MIT permission notice and warranty disclaimer as above.
     };
 
   function setLayout() {
-    const host = document.querySelector("#global-nav-bar")?.parentElement || root;
-    host.classList.add("starrynight-top-container");
     const bar = document.querySelector('[data-testid="now-playing-bar"]');
+    let host = bar?.parentElement;
+    while (host && !getComputedStyle(host).gridTemplateAreas.includes("now-playing-bar")) host = host.parentElement;
+    host = host || document.querySelector("#global-nav-bar")?.parentElement || root;
+    host.classList.add("starrynight-top-container");
     const playbar = bar?.closest(".starrynight-top-container > *");
     const rightbar = [...host.children].find(c => getComputedStyle(c).gridArea.split(" / ")[0] === "right-sidebar");
     playbar?.classList.add("starrynight-playbar");
@@ -716,7 +718,7 @@ under the same MIT permission notice and warranty disclaimer as above.
     restore.onclick = () => { s = { ...defaults }; apply(); reset(); refresh(); };
     box.append(restore);
     refresh();
-    Spicetify.PopupModal.display({ title: "Theme settings", content: panel });
+    Spicetify.PopupModal.display({ title: "Theme settings (v3)", content: panel });
   }
 
   const icon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="5" cy="11" r="3"/><path d="M7 9l7-7M4 7l4-4M9 12l4-4"/></svg>';
