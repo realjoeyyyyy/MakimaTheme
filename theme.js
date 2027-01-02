@@ -40,7 +40,9 @@ under the same MIT permission notice and warranty disclaimer as above.
   let s = { color: "#7a0610", bg: "meteor", count: 45, speed: 1, opacity: 55, x: 24, bright: 2.1,
     fx: true, sounds: true, volume: 50, splash: true, splashColor: "#ffffff", radius: 36,
     duration: 0.7, splashOpacity: 70, duo: true, duoColor: "#b3101f", effect: "rings", rings: 3, girl: true, hair: false, hairColor: "#d9441f", useWay: false, way: "base", twinkle: true, shoot: true,
-    layout: false, spin: false, sharp: false, starry: false, back: null };
+    layout: false, spin: false, sharp: false, starry: false, clear: false, back: null,
+    colorGrad: false, color2: "#2a1a6e", splashGrad: false, splashColor2: "#ff4d6d",
+    duoGrad: false, duoColor2: "#000000", hairGrad: false, hairColor2: "#7b2ff7" };
 
   // [sky top, sky bottom, cards, button, button hover, text, subtext, star, shooting star]
   const WAYS = {
@@ -80,7 +82,9 @@ under the same MIT permission notice and warranty disclaimer as above.
     <filter id="mk-hair" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -9 0 0 -1.6" result="red"/>
       <feColorMatrix id="mk-hair-tint" in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="tint"/>
-      <feComposite in="tint" in2="red" operator="in" result="part"/>
+      <feImage id="mk-hair-image" preserveAspectRatio="none" result="ramp"/>
+      <feBlend in="ramp" in2="tint" mode="multiply" result="grad"/>
+      <feComposite id="mk-hair-part" in="tint" in2="red" operator="in" result="part"/>
       <feComposite in="part" in2="SourceGraphic" operator="atop"/>
     </filter></svg>`);
 
@@ -118,21 +122,28 @@ under the same MIT permission notice and warranty disclaimer as above.
     paint("highlight", c && "#" + extra[0]); paint("highlight-elevated", c && "#" + extra[1]); paint("misc", c && "#" + extra[2]);
     if (c) paint("notification", "#" + extra[3]);
     st.setProperty("--mk-top", c ? c[1] : `color-mix(in srgb, ${s.color} 55%, black)`);
-    st.setProperty("--mk-bottom", c ? c[2] : `color-mix(in srgb, ${s.color} 12%, black)`);
+    st.setProperty("--mk-bottom", c ? c[2] : s.colorGrad ? `color-mix(in srgb, ${s.color2} 55%, black)` : `color-mix(in srgb, ${s.color} 12%, black)`);
     const cls = document.documentElement.classList;
-    cls.toggle("mk-way", !!c); cls.toggle("mk-starry", s.starry);
+    cls.toggle("mk-way", !!c); cls.toggle("mk-starry", s.starry); cls.toggle("mk-clear", s.clear);
     cls.toggle("mk-sn-layout", s.layout); cls.toggle("mk-sn-spin", s.spin);
     cls.toggle("mk-no-twinkle", !s.twinkle); cls.toggle("mk-no-shoot", !s.shoot);
-    setLayout(); sharpenCover(); setSky();
-    const tint = toRgb(s.hairColor).map(v => [.3, .6, .1].map(l => (v / 255 * l * 1.9).toFixed(3)).join(" ") + " 0 0");
+    setLayout(); sharpenCover(); setSky(); skySpeed();
+    const tint = toRgb(s.hairGrad ? "#ffffff" : s.hairColor).map(v => [.3, .6, .1].map(l => (v / 255 * l * 1.9).toFixed(3)).join(" ") + " 0 0");
     document.querySelector("#mk-hair-tint").setAttribute("values", tint.join(" ") + " 0 0 0 1 0");
+    const ramp = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" preserveAspectRatio="none"><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="${s.hairColor}"/><stop offset=".45" stop-color="${s.hairColor2}"/></linearGradient><rect width="100" height="100" fill="url(#g)"/></svg>`;
+    document.querySelector("#mk-hair-image").setAttribute("href", "data:image/svg+xml," + encodeURIComponent(ramp));
+    document.querySelector("#mk-hair-part").setAttribute("in", s.hairGrad ? "grad" : "tint");
     st.setProperty("--mk-hair", s.hair ? "url(#mk-hair)" : "none");
     glow.style.display = s.girl ? "" : "none";
     st.setProperty("--mk-bright", s.bright);
     st.setProperty("--mk-o", s.opacity / 100);
     st.setProperty("--mk-x", s.x + "%");
     document.querySelectorAll("#mk-duo feComponentTransfer > *").forEach((f, i) =>
-      f.setAttribute("amplitude", toRgb(s.duoColor)[i] / 255));
+      {
+      const low = s.duoGrad ? toRgb(s.duoColor2)[i] / 255 : 0;
+      f.setAttribute("amplitude", toRgb(s.duoColor)[i] / 255 - low);
+      f.setAttribute("offset", low);
+    });
     document.documentElement.classList.toggle("mk-duotone", s.duo);
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
   }
@@ -313,7 +324,7 @@ under the same MIT permission notice and warranty disclaimer as above.
 
   let sky, skyKey;
   function setSky() {
-    const key = s.bg === "starry" ? (s.useWay ? s.way : s.color) : "";
+    const key = s.bg === "starry" ? (s.useWay ? s.way : s.color) + "/" + s.count : "";
     if (key === skyKey) return;
     skyKey = key;
     sky?.remove();
@@ -324,7 +335,7 @@ under the same MIT permission notice and warranty disclaimer as above.
   // create the stars (positions in %, so they follow window resizes)
   const canvasSize =
     backgroundContainer.clientWidth * backgroundContainer.clientHeight;
-  const starsFraction = canvasSize / 4000;
+  const starsFraction = canvasSize / 4000 * (s.count / 45);
   const stars = [];
   for (let i = 0; i < starsFraction; i++) {
     stars.push({
@@ -449,6 +460,10 @@ under the same MIT permission notice and warranty disclaimer as above.
       if (id && id !== current) img.src = `https://i.scdn.co/image/${id}`;
     };
 
+  function skySpeed() {
+    for (const animation of sky?.getAnimations({ subtree: true }) || []) animation.playbackRate = s.speed;
+  }
+
   function setLayout() {
     const bar = document.querySelector('[data-testid="now-playing-bar"]');
     let host = bar?.parentElement;
@@ -467,7 +482,7 @@ under the same MIT permission notice and warranty disclaimer as above.
   }
 
   setInterval(() => {
-    setLayout(); sharpenCover();
+    setLayout(); sharpenCover(); skySpeed();
     document.documentElement.classList.toggle("mk-playing", !!Spicetify.Player?.isPlaying?.());
   }, 500);
 
@@ -553,6 +568,18 @@ under the same MIT permission notice and warranty disclaimer as above.
       (FX[s.effect] || FX.rings)[1](p, k, fade);
     }
     fctx.globalAlpha = 1;
+    if (s.splashGrad) {
+      fctx.save();
+      fctx.globalCompositeOperation = "source-atop";
+      for (const p of splashes) {
+        const r = s.radius * 1.6;
+        const g = fctx.createLinearGradient(p.x - s.radius, p.y - s.radius, p.x + s.radius, p.y + s.radius);
+        g.addColorStop(0, s.splashColor); g.addColorStop(1, s.splashColor2);
+        fctx.fillStyle = g;
+        fctx.fillRect(p.x - r, p.y - r * 2, r * 2, r * 3.5);
+      }
+      fctx.restore();
+    }
   }
 
   // ---------- click sounds (synthesised) ----------
@@ -627,16 +654,12 @@ under the same MIT permission notice and warranty disclaimer as above.
       return b;
     };
     tab("Settings", box).className = "on"; tab("Colorways", ways);
-    const preset = make("button", { type: "button", className: "mk-reset" });
-    panel.append(tabs, preset, box, ways);
+    panel.append(tabs, box, ways);
     const fields = [
       "Background",
       ["bg", "Animation", "select"], ["color", "Theme color", "color"],
       ["count", "Amount", "range", 10, 120, 1], ["speed", "Speed", "range", 0.2, 3, 0.1],
-      "Starry Night",
-      ["twinkle", "Twinkling stars", "checkbox"], ["shoot", "Shooting stars", "checkbox"],
-      ["layout", "Player on the right side", "checkbox"], ["spin", "Round spinning cover", "checkbox"],
-      ["sharp", "Sharp cover art", "checkbox"],
+      ["twinkle", "Twinkling stars (Starry night)", "checkbox"], ["shoot", "Shooting stars (Starry night)", "checkbox"],
       "Click effects",
       ["fx", "All click sounds and effects", "checkbox"],
       ["sounds", "Sounds", "checkbox"], ["volume", "Volume", "range", 0, 100, 1],
@@ -651,9 +674,11 @@ under the same MIT permission notice and warranty disclaimer as above.
       ["hair", "Custom hair color", "checkbox"], ["hairColor", "Hair color", "color"],
       ["opacity", "Visibility", "range", 0, 100, 1], ["x", "Distance from right", "range", 0, 75, 1],
       "Window",
+      ["layout", "Player on the right side", "checkbox"], ["spin", "Round spinning cover", "checkbox"],
+      ["sharp", "Sharp cover art", "checkbox"], ["clear", "See-through panels", "checkbox"],
       ["bright", "Window button area brightness", "range", 1, 4, 0.05]
     ];
-    const controls = [];
+    const controls = [], gradients = [];
     for (const field of fields) {
       if (typeof field === "string") { box.append(make("h3", { textContent: field })); continue; }
       const [key, text, type, min, max, step] = field;
@@ -681,6 +706,23 @@ under the same MIT permission notice and warranty disclaimer as above.
       controls.push([input, key]);
       label.append(make("span", { textContent: text }), input);
       box.append(label);
+      if (type === "color") {
+        const flag = { color: "colorGrad", splashColor: "splashGrad", duoColor: "duoGrad", hairColor: "hairGrad" }[key];
+        const second = make("input", { type: "color" });
+        const button = make("button", { type: "button", className: "mk-grad", textContent: "Gradient" });
+        const changed = () => {
+          if (key === "color") s.useWay = false;
+          if (key === "hairColor") s.hair = true;
+          apply(); refresh();
+        };
+        second.oninput = () => { s[key + "2"] = second.value; changed(); };
+        button.onclick = e => { e.preventDefault(); s[flag] = !s[flag]; changed(); };
+        const group = make("div", { className: "mk-colors" });
+        group.append(button, input, second);
+        label.append(group);
+        controls.push([second, key + "2"]);
+        gradients.push({ button, second, key, flag });
+      }
     }
     // colorways tab
     const useWay = make("input", { type: "checkbox" }), useLabel = make("label");
@@ -700,25 +742,37 @@ under the same MIT permission notice and warranty disclaimer as above.
       for (const [el, key] of controls) el.type === "checkbox" ? (el.checked = s[key]) : (el.value = s[key]);
       useWay.checked = s.useWay;
       for (const [card, id] of cards) card.classList.toggle("on", s.useWay && s.way === id);
-      preset.textContent = s.starry ? "Back to my Makima setup" : "Set Starry Night";
+      for (const g of gradients) {
+        g.second.hidden = !s[g.flag];
+        g.button.classList.toggle("on", s[g.flag]);
+        g.button.style.background = `linear-gradient(90deg, ${s[g.key]}, ${s[g.key + "2"]})`;
+      }
       for (const el of makimaOnly) el.hidden = s.starry;
     }
     const heading = [...box.children].find(el => el.textContent === "Makima");
-    const makimaOnly = [heading, ...controls.filter(c => ["girl", "hair", "hairColor", "opacity", "x"].includes(c[1])).map(c => c[0].parentElement)];
-
-    preset.onclick = () => {
-      if (s.starry) s = { ...defaults, ...s.back, starry: false, back: null };
-      else s = { ...defaults, back: { ...s, back: null }, starry: true, bg: "starry", useWay: true, way: "base",
-        count: 45, speed: 1, girl: false, hair: false, twinkle: true, shoot: true, layout: true, spin: true,
-        sharp: true, fx: false, duo: false, bright: 1 };
-      apply(); reset(); refresh();
-    };
+    const makimaOnly = [heading, ...controls.filter(c => ["girl", "hair", "hairColor", "opacity", "x"].includes(c[1])).map(c => c[0].closest("label"))];
 
     const restore = make("button", { type: "button", className: "mk-reset", textContent: "Reset to default settings" });
     restore.onclick = () => { s = { ...defaults }; apply(); reset(); refresh(); };
-    box.append(restore);
+    // presets
+    const open = make("button", { type: "button", className: "mk-reset", textContent: "Presets \u25BE" });
+    const menu = make("div", { className: "mk-presets", hidden: true });
+    const presets = {
+      // coming from StarryNight, this brings back your own Makima setup
+      Makima: () => ({ ...defaults, ...(s.starry ? s.back : null), starry: false, back: null }),
+      StarryNight: () => ({ ...defaults, back: s.starry ? s.back : { ...s, back: null }, starry: true, bg: "starry",
+        useWay: true, way: "base", count: 45, speed: 1, girl: false, hair: false, twinkle: true, shoot: true,
+        layout: true, spin: true, sharp: true, clear: true, fx: false, duo: false, bright: 1 })
+    };
+    for (const [name, build] of Object.entries(presets)) {
+      const item = make("button", { type: "button", textContent: name });
+      item.onclick = () => { s = build(); menu.hidden = true; apply(); reset(); refresh(); };
+      menu.append(item);
+    }
+    open.onclick = () => { menu.hidden = !menu.hidden; if (!menu.hidden) menu.scrollIntoView({ block: "nearest" }); };
+    box.append(restore, open, menu);
     refresh();
-    Spicetify.PopupModal.display({ title: "Theme settings (v3)", content: panel });
+    Spicetify.PopupModal.display({ title: "Theme settings (v4)", content: panel });
   }
 
   const icon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="5" cy="11" r="3"/><path d="M7 9l7-7M4 7l4-4M9 12l4-4"/></svg>';
