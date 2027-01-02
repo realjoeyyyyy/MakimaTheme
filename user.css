@@ -27,7 +27,7 @@ html:not(.mk-starry) .Root__main-view section::before, html:not(.mk-starry) .Roo
 }
 html:not(.mk-starry) .Root__main-view section, html:not(.mk-starry) .Root__main-view section * { -webkit-mask-image: none !important; mask-image: none !important; }
 html:not(.mk-starry) .x-progressBar-fillColor { background-color: var(--spice-button) !important; }
-html:not(.mk-starry) body::after {
+body::after {
   content: ""; position: fixed; top: 0; right: 0; width: 135px; height: 64px;
   z-index: 999; pointer-events: none; backdrop-filter: brightness(var(--mk-bright, 2.1));
 }
@@ -64,10 +64,10 @@ html:not(.mk-starry) button, html:not(.mk-starry) button *, html:not(.mk-starry)
 }
 html:not(.mk-starry) button::before, html:not(.mk-starry) button::after, html:not(.mk-starry) [role="row"]::before, html:not(.mk-starry) [role="row"]::after, html:not(.mk-starry) .main-card-card::before, html:not(.mk-starry) .main-card-card::after { transition: background-color .28s ease, opacity .28s ease !important; }
 #mk-fx { position: fixed; inset: 0; z-index: 99999; pointer-events: none; }
-html:not(.mk-starry) .mk-duotone .Root__nav-bar [aria-labelledby*=":playlist:"] img, html:not(.mk-starry) .mk-duotone .Root__nav-bar [aria-labelledby*=":collection"] img, html:not(.mk-starry) .mk-duotone .Root__nav-bar [role="row"]:has([aria-labelledby*=":playlist:"]) img, html:not(.mk-starry) .mk-duotone .main-shortcut-shortcut:has(a[href*="/playlist/"]) img, html:not(.mk-starry) .mk-duotone [class*="shortcut"]:has(a[href*="/playlist/"]) img, html:not(.mk-starry) .mk-duotone [class*="shortcut"]:has([aria-labelledby*=":playlist:"]) img, html:not(.mk-starry) .mk-duotone section[data-testid="playlist-page"] .main-entityHeader-container img { filter: url(#mk-duo); }
+html.mk-duotone .Root__nav-bar [aria-labelledby*=":playlist:"] img, html.mk-duotone .Root__nav-bar [aria-labelledby*=":collection"] img, html.mk-duotone .Root__nav-bar [role="row"]:has([aria-labelledby*=":playlist:"]) img, html.mk-duotone .main-shortcut-shortcut:has(a[href*="/playlist/"]) img, html.mk-duotone [class*="shortcut"]:has(a[href*="/playlist/"]) img, html.mk-duotone [class*="shortcut"]:has([aria-labelledby*=":playlist:"]) img, html.mk-duotone section[data-testid="playlist-page"] .main-entityHeader-container img { filter: url(#mk-duo); }
 .mk-set h3 { margin: 18px 0 4px; color: var(--spice-button); }
 .mk-set select { background: var(--spice-card); color: var(--spice-text); border: 0; padding: 6px 12px; border-radius: 12px; }
-html:not(.mk-starry) .mk-duotone .Root__nav-bar img { filter: url(#mk-duo); }
+html.mk-duotone .Root__nav-bar img { filter: url(#mk-duo); }
 html:not(.mk-starry) .Root__globalNav button, html:not(.mk-starry) .Root__globalNav .x-searchInput-searchInputInput, html:not(.mk-starry) .Root__globalNav [role="search"] input {
   background-color: color-mix(in srgb, var(--mk) 45%, #12090a) !important;
   color: var(--spice-button-active) !important;
@@ -105,120 +105,120 @@ html:not(.mk-starry) .main-playButton-PlayButton:hover > span, html:not(.mk-star
 
 
 /* ---------- StarryNight (MIT, see the notice at the top of theme.js; shooting stars by Delroy Prithvi) ---------- */
-html.mk-starry .button-module__button___hf2qg_marketplace {
+html.mk-clear .button-module__button___hf2qg_marketplace {
   color: var(--spice-subtext);
 }
-html.mk-starry .os-scrollbar {
+html.mk-clear .os-scrollbar {
   --os-handle-border-radius: 16px !important;
   --os-size: 8px !important;
 }
-html.mk-starry .main-entityHeader-backgroundColor {
+html.mk-clear .main-entityHeader-backgroundColor {
   background-color: #00000000 !important;
 }
-html.mk-starry .main-home-homeHeader {
+html.mk-clear .main-home-homeHeader {
   background-color: #00000000 !important;
   background-image: none !important;
 }
-html.mk-starry .starrynight-top-container {
+html.mk-clear .starrynight-top-container {
   background: linear-gradient(180deg, var(--spice-sidebar-alt) 0%, var(--spice-sidebar) 100%) !important;
   overflow: hidden;
   
   }
-html.mk-starry #global-nav-bar, html.mk-starry #Desktop_LeftSidebar_Id, html.mk-starry #Desktop_LeftSidebar_Id nav > div, html.mk-starry #Desktop_LeftSidebar_Id .YourLibraryX, html.mk-starry #main-view, html.mk-starry .starrynight-rightbar, html.mk-starry .starrynight-rightbar .Root__right-sidebar-peek, html.mk-starry .starrynight-playbar {
+html.mk-clear #global-nav-bar, html.mk-clear #Desktop_LeftSidebar_Id, html.mk-clear #Desktop_LeftSidebar_Id nav > div, html.mk-clear #Desktop_LeftSidebar_Id .YourLibraryX, html.mk-clear #main-view, html.mk-clear .starrynight-rightbar, html.mk-clear .starrynight-rightbar .Root__right-sidebar-peek, html.mk-clear .starrynight-playbar {
   background: #00000000 !important;
 }
-html.mk-starry .starrynight-rightbar aside, html.mk-starry .starrynight-rightbar aside::before, html.mk-starry .starrynight-rightbar aside::after, html.mk-starry .starrynight-rightbar .Root__right-sidebar-overlayWrapper > div:not(.Root__right-sidebar-peekContent), html.mk-starry .starrynight-rightbar .Root__right-sidebar-fauxMainViewEnd > div {
+html.mk-clear .starrynight-rightbar aside, html.mk-clear .starrynight-rightbar aside::before, html.mk-clear .starrynight-rightbar aside::after, html.mk-clear .starrynight-rightbar .Root__right-sidebar-overlayWrapper > div:not(.Root__right-sidebar-peekContent), html.mk-clear .starrynight-rightbar .Root__right-sidebar-fauxMainViewEnd > div {
   background: #00000000 !important;
 }
-html.mk-starry .starrynight-rightbar .Root__right-sidebar-peek:not(.Root__right-sidebar-expanded):not(:hover)
+html.mk-clear .starrynight-rightbar .Root__right-sidebar-peek:not(.Root__right-sidebar-expanded):not(:hover)
   .Root__right-sidebar-peekContent {
   opacity: 0;
 }
-html.mk-starry .main-button-primary {
+html.mk-clear .main-button-primary {
   color: #000000 !important;
 }
-html.mk-starry [data-testid="entity-header"] > div:not(.main-entityHeader-contentWrapper), html.mk-starry .playlist-playlist-playlistContent > div:first-child, html.mk-starry [data-testid$="-page"] > [data-testid="entity-header"] + div, html.mk-starry [data-testid="artist-page"] [data-testid="entity-header"] + div, html.mk-starry [data-testid="artist-page"] [data-testid="entity-header"] + div > div:first-child, html.mk-starry [data-testid="overscroll-background"] {
+html.mk-clear [data-testid="entity-header"] > div:not(.main-entityHeader-contentWrapper), html.mk-clear .playlist-playlist-playlistContent > div:first-child, html.mk-clear [data-testid$="-page"] > [data-testid="entity-header"] + div, html.mk-clear [data-testid="artist-page"] [data-testid="entity-header"] + div, html.mk-clear [data-testid="artist-page"] [data-testid="entity-header"] + div > div:first-child, html.mk-clear [data-testid="overscroll-background"] {
   background-color: #00000000 !important;
   background-image: none !important;
 }
-html.mk-starry .ffFwfKcPDbmAPLXzxzKq:before {
+html.mk-clear .ffFwfKcPDbmAPLXzxzKq:before {
   background-color: #00000000 !important;
 }
-html.mk-starry .I0bVSxvqA3rm5HvciMap {
+html.mk-clear .I0bVSxvqA3rm5HvciMap {
   --bgColor: #00000000 !important;
 }
-html.mk-starry .I0bVSxvqA3rm5HvciMap::after {
+html.mk-clear .I0bVSxvqA3rm5HvciMap::after {
   --bgColor: #00000000 !important;
 }
-html.mk-starry .PeLrpasyfBW8ql_bmoAi {
+html.mk-clear .PeLrpasyfBW8ql_bmoAi {
   background-color: #00000000 !important;
   background-image: none !important;
 }
-html.mk-starry .PkOz5g82CaoKk1J3GX0e {
+html.mk-clear .PkOz5g82CaoKk1J3GX0e {
   background-color: #00000000 !important;
   background-image: none !important;
 }
-html.mk-starry .sv5suqIPUwjgUF_BzM41 {
+html.mk-clear .sv5suqIPUwjgUF_BzM41 {
   transform: none !important;
 }
-html.mk-starry .main-topBar-background {
+html.mk-clear .main-topBar-background {
   background-color: var(--spice-highlight) !important;
 }
-html.mk-starry .main-yourLibraryX-libraryContainer {
+html.mk-clear .main-yourLibraryX-libraryContainer {
   background: none !important;
 }
-html.mk-starry .main-trackList-trackListRow:hover {
+html.mk-clear .main-trackList-trackListRow:hover {
   background-color: var(--spice-highlight);
 }
-html.mk-starry .main-playPauseButton-button {
+html.mk-clear .main-playPauseButton-button {
   background-color: var(--spice-button);
 }
-html.mk-starry .rX_OmqCngvY5ZCoYBZgb {
+html.mk-clear .rX_OmqCngvY5ZCoYBZgb {
   background-color: #00000000 !important;
 }
-html.mk-starry .main-yourLibraryX-entryPoints {
+html.mk-clear .main-yourLibraryX-entryPoints {
   background-color: #00000000 !important;
 }
-html.mk-starry .marketplace-header {
+html.mk-clear .marketplace-header {
   background-color: #00000000 !important;
 }
-html.mk-starry .EmeHQXR87mUskYK6xEde {
+html.mk-clear .EmeHQXR87mUskYK6xEde {
   background-color: #00000000 !important;
 }
-html.mk-starry .lyrics-lyrics-background {
+html.mk-clear .lyrics-lyrics-background {
   background-color: #00000000 !important;
 }
-html.mk-starry .main-actionBarBackground-background {
+html.mk-clear .main-actionBarBackground-background {
   background-image: none;
   background-color: #00000000 !important;
   animation: none !important;
   -webkit-animation: none !important;
 }
-html.mk-starry .main-entityHeader-overlay {
+html.mk-clear .main-entityHeader-overlay {
   background: none !important;
 }
-html.mk-starry .main-entityHeader-background.main-entityHeader-gradient {
+html.mk-clear .main-entityHeader-background.main-entityHeader-gradient {
   opacity: 0.5;
   animation: none !important;
 }
-html.mk-starry .main-entityHeader-background.main-entityHeader-overlay:after {
+html.mk-clear .main-entityHeader-background.main-entityHeader-overlay:after {
   background-image: none !important;
   animation: none !important;
   -webkit-animation: none !important;
 }
-html.mk-starry .pUNc2aOeOQANHrhYa1GU .RDZ61ETnag1ilfZTkVxe {
+html.mk-clear .pUNc2aOeOQANHrhYa1GU .RDZ61ETnag1ilfZTkVxe {
   color: #00000000 !important;
 }
-html.mk-starry .playlist-playlist-playlistContent {
+html.mk-clear .playlist-playlist-playlistContent {
   background: #00000000 !important;
 }
-html.mk-starry .UrfDp0_mKGL9hkfh9g_R, html.mk-starry .UrfDp0_mKGL9hkfh9g_R:before, html.mk-starry .mzBZbIt7NDzzTffimVhn, html.mk-starry .WBFaUw_oOfN2m4aTxggt, html.mk-starry .main-nowPlayingView-contextItemInfo:before, html.mk-starry .playlist-playlist-actionBarBackground-background, html.mk-starry .main-entityHeader-backgroundColor {
+html.mk-clear .UrfDp0_mKGL9hkfh9g_R, html.mk-clear .UrfDp0_mKGL9hkfh9g_R:before, html.mk-clear .mzBZbIt7NDzzTffimVhn, html.mk-clear .WBFaUw_oOfN2m4aTxggt, html.mk-clear .main-nowPlayingView-contextItemInfo:before, html.mk-clear .playlist-playlist-actionBarBackground-background, html.mk-clear .main-entityHeader-backgroundColor {
   background: none !important;
 }
-html.mk-starry .sl_aPp6GDg05ItSfmsS7 {
+html.mk-clear .sl_aPp6GDg05ItSfmsS7 {
   display: none;
 }
-html.mk-starry .main-tag-container {
+html.mk-clear .main-tag-container {
   color: var(--spice-sidebar);
 }
 .starrynight-bg-container {
@@ -254,7 +254,7 @@ html.mk-starry .main-tag-container {
   border-radius: 50%;
   box-shadow: 0px 0px 8px 2px var(--spice-star-glow);
 }
-html.mk-starry .ffFwfKcPDbmAPLXzxzKq {
+html.mk-clear .ffFwfKcPDbmAPLXzxzKq {
   background-color: #00000000 !important;
 }
 @keyframes twinkle1 {
@@ -384,3 +384,16 @@ html.mk-no-twinkle .starrynight-twinkle, html.mk-no-shoot .shootingstar { displa
 .mk-set .mk-tabs button { flex: 1; padding: 12px 18px; }
 .mk-set .mk-tabs + .mk-reset { margin: 0 0 22px; }
 .mk-set .mk-way-card { margin: 18px 0; padding: 20px; }
+
+html.mk-clear:not(.mk-starry) { --mk-panel: transparent; }
+html.mk-clear .main-globalNav-searchSection { z-index: 2; }
+
+/* colour gradient buttons and presets */
+.mk-set .mk-colors { display: flex; align-items: center; gap: 10px; }
+.mk-set .mk-grad { border: 2px solid transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: #fff; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.mk-set .mk-grad.on { border-color: #fff; }
+.mk-set .mk-reset { display: block; width: 100%; margin: 14px 0 0; }
+.mk-set .mk-presets { display: grid; gap: 8px; margin-top: 10px; }
+.mk-set .mk-presets button { border: 0; border-radius: 12px; padding: 12px; cursor: pointer; color: #fff; background: rgba(255,255,255,.1); }
+.mk-set .mk-presets button:hover { background: rgba(255,255,255,.22); }
+.mk-set .mk-reset, .mk-set .mk-tabs button, .mk-set .mk-way-card, .mk-set .mk-presets button { border-radius: 14px; }
